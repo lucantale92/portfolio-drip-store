@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRIP. — Contemporary Streetwear</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.hero { height: 100vh; display: grid; grid-template-columns: 1fr 1fr; background: var(--black); position: relative; overflow: hidden; }
+.hero-text { display: flex; flex-direction: column; justify-content: center; padding: 80px 64px; position: relative; z-index: 2; }
+.hero-tag { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 5px; text-transform: uppercase; color: var(--accent-1); margin-bottom: 24px; opacity: 0; animation: fadeIn .6s ease .3s forwards; }
+.hero h1 { font-size: clamp(52px, 9vw, 100px); color: var(--white); line-height: 0.9; margin-bottom: 20px; opacity: 0; animation: fadeIn .6s ease .5s forwards; }
+.hero h1 .stroke { -webkit-text-stroke: 2px var(--white); color: transparent; }
+.hero h1 .accent { color: var(--accent-2); }
+.hero-sub { font-size: 16px; color: var(--grey-light); margin-bottom: 36px; max-width: 400px; opacity: 0; animation: fadeIn .6s ease .7s forwards; }
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; opacity: 0; animation: fadeIn .6s ease .9s forwards; }
+.hero-img { position: relative; overflow: hidden; }
+.hero-img img { width: 100%; height: 100%; object-fit: cover; }
+.hero-img::before { content: ''; position: absolute; top: 0; left: 0; width: 100px; height: 100%; background: linear-gradient(90deg, var(--black), transparent); z-index: 1; }
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* MARQUEE */
+.marquee { background: var(--accent-1); padding: 12px 0; overflow: hidden; white-space: nowrap; }
+.marquee-inner { display: inline-block; animation: mScroll 15s linear infinite; }
+.marquee-inner span { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 800; color: var(--white); margin: 0 28px; letter-spacing: 3px; text-transform: uppercase; }
+@keyframes mScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* CATEGORIES */
+.categories { background: var(--white); }
+.cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 48px; }
+.cat-tile { aspect-ratio: 3/4; position: relative; overflow: hidden; cursor: pointer; }
+.cat-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s, filter .5s; filter: brightness(0.7); }
+.cat-tile:hover img { transform: scale(1.08); filter: brightness(0.5); }
+.cat-tile-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px; z-index: 2; }
+.cat-tile h3 { font-size: clamp(18px, 2.5vw, 28px); color: var(--white); margin-bottom: 4px; }
+.cat-tile p { font-size: 12px; color: rgba(255,255,255,0.6); letter-spacing: 1px; }
+
+/* FEATURED */
+.featured { background: var(--off-white); }
+.featured-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
+
+/* PROMO BANNER */
+.promo { display: grid; grid-template-columns: 1fr 1fr; min-height: 500px; }
+.promo-text { background: var(--accent-3); display: flex; flex-direction: column; justify-content: center; padding: 64px; }
+.promo-text h2 { color: var(--white); font-size: clamp(36px, 5vw, 60px); margin-bottom: 16px; }
+.promo-text p { color: rgba(255,255,255,0.7); font-size: 16px; margin-bottom: 32px; max-width: 400px; }
+.promo-img { overflow: hidden; }
+.promo-img img { width: 100%; height: 100%; object-fit: cover; }
+
+/* NEW ARRIVALS */
+.arrivals { background: var(--white); }
+.arrivals-scroll { display: flex; gap: 20px; margin-top: 48px; overflow-x: auto; padding-bottom: 20px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.arrivals-scroll::-webkit-scrollbar { height: 3px; }
+.arrivals-scroll::-webkit-scrollbar-thumb { background: var(--accent-1); }
+.arrivals-scroll .product-card { min-width: 260px; scroll-snap-align: start; flex-shrink: 0; }
+
+/* NEWSLETTER */
+.newsletter { background: var(--black); text-align: center; padding: 80px 40px; }
+.newsletter h2 { color: var(--white); margin-bottom: 12px; }
+.newsletter p { color: var(--grey-light); font-size: 16px; margin: 0 auto 32px; }
+.nl-form { display: flex; gap: 0; justify-content: center; max-width: 480px; margin: 0 auto; }
+.nl-form input { flex: 1; padding: 16px 20px; font-family: 'Instrument Sans', sans-serif; font-size: 14px; border: 2px solid var(--grey); background: transparent; color: var(--white); outline: none; }
+.nl-form input::placeholder { color: var(--grey-light); }
+.nl-form input:focus { border-color: var(--accent-1); }
+.nl-form button { padding: 16px 28px; background: var(--accent-1); color: var(--white); font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; border: none; cursor: pointer; }
+
+/* TRUST */
+.trust { background: var(--off-white); display: grid; grid-template-columns: repeat(4, 1fr); }
+.trust-item { text-align: center; padding: 40px 20px; border-right: 1px solid rgba(0,0,0,0.06); }
+.trust-item:last-child { border-right: none; }
+.trust-item svg { margin-bottom: 12px; }
+.trust-item h4 { font-size: 12px; letter-spacing: 2px; margin-bottom: 4px; }
+.trust-item p { font-size: 12px; color: var(--text-muted); max-width: 100%; }
+
+@media (max-width: 968px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-img { height: 50vh; }
+  .hero-text { padding: 48px 24px; }
+  .hero-img::before { display: none; }
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  .featured-grid { grid-template-columns: repeat(2, 1fr); }
+  .promo { grid-template-columns: 1fr; }
+  .promo-img { height: 300px; }
+  .trust { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .cat-grid { grid-template-columns: 1fr; }
+  .featured-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="loader"><div class="loader-text">DRIP.</div></div>
+<div class="mobile-menu" id="mobileMenu"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="product.html">Product</a><a href="about.html">About</a><a href="lookbook.html">Lookbook</a><a href="contact.html">Contact</a></div>
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo">Drip<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li><li><a href="shop.html">Shop</a></li>
+    <li><a href="about.html">About</a></li><li><a href="lookbook.html">Lookbook</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><div class="nav-cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-count">0</span></div></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMobile()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-tag">New Collection SS25</p>
+    <h1><span class="stroke">Drop</span> the<br><span class="accent">basics.</span></h1>
+    <p class="hero-sub">Bold streetwear for those who refuse to blend in. New season, new statement pieces.</p>
+    <div class="hero-btns">
+      <a href="shop.html" class="btn btn-primary">Shop Now</a>
+      <a href="lookbook.html" class="btn btn-outline" style="border-color:var(--white); color:var(--white);">Lookbook</a>
+    </div>
+  </div>
+  <div class="hero-img"><img src="img/hero-model.jpg" alt="DRIP. SS25 Collection"></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee"><div class="marquee-inner">
+  <span>Free Shipping €75+</span><span>★</span><span>New Drops Weekly</span><span>★</span><span>30-Day Returns</span><span>★</span><span>Worldwide Delivery</span><span>★</span>
+  <span>Free Shipping €75+</span><span>★</span><span>New Drops Weekly</span><span>★</span><span>30-Day Returns</span><span>★</span><span>Worldwide Delivery</span><span>★</span>
+</div></div>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <p class="section-tag text-center reveal">Categories</p>
+  <h2 class="section-title text-center reveal">Shop by category</h2>
+  <div class="cat-grid">
+    <a href="shop.html" class="cat-tile reveal"><img src="img/cat-hoodies.jpg" alt="Hoodies" loading="lazy"><div class="cat-tile-content"><h3>Hoodies</h3><p>24 Products</p></div></a>
+    <a href="shop.html" class="cat-tile reveal"><img src="img/cat-tees.jpg" alt="T-Shirts" loading="lazy"><div class="cat-tile-content"><h3>T-Shirts</h3><p>38 Products</p></div></a>
+    <a href="shop.html" class="cat-tile reveal"><img src="img/cat-pants.jpg" alt="Pants" loading="lazy"><div class="cat-tile-content"><h3>Pants</h3><p>18 Products</p></div></a>
+    <a href="shop.html" class="cat-tile reveal"><img src="img/cat-accessories.jpg" alt="Accessories" loading="lazy"><div class="cat-tile-content"><h3>Accessories</h3><p>32 Products</p></div></a>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured">
+  <p class="section-tag text-center reveal">Best Sellers</p>
+  <h2 class="section-title text-center reveal">Most wanted</h2>
+  <div class="featured-grid">
+    <div class="product-card reveal"><a href="product.html"><div class="product-card-img"><span class="product-badge badge-hot">Hot</span><img src="img/prod-1.jpg" alt="Oversized Hoodie" loading="lazy"><div class="product-quick"><span>Quick View</span></div></div><div class="product-card-info"><div class="product-card-name">Oversized Logo Hoodie</div><div class="product-card-cat">Hoodies</div><div class="product-card-price">€89.00</div></div></a></div>
+    <div class="product-card reveal"><a href="product.html"><div class="product-card-img"><span class="product-badge badge-new">New</span><img src="img/prod-2.jpg" alt="Graphic Tee" loading="lazy"><div class="product-quick"><span>Quick View</span></div></div><div class="product-card-info"><div class="product-card-name">Acid Wash Graphic Tee</div><div class="product-card-cat">T-Shirts</div><div class="product-card-price">€45.00</div></div></a></div>
+    <div class="product-card reveal"><a href="product.html"><div class="product-card-img"><span class="product-badge badge-sale">-30%</span><img src="img/prod-3.jpg" alt="Cargo Pants" loading="lazy"><div class="product-quick"><span>Quick View</span></div></div><div class="product-card-info"><div class="product-card-name">Wide Cargo Pants</div><div class="product-card-cat">Pants</div><div class="product-card-price">€62.00 <span class="old">€89.00</span></div></div></a></div>
+    <div class="product-card reveal"><a href="product.html"><div class="product-card-img"><img src="img/prod-4.jpg" alt="Bucket Hat" loading="lazy"><div class="product-quick"><span>Quick View</span></div></div><div class="product-card-info"><div class="product-card-name">Embroidered Bucket Hat</div><div class="product-card-cat">Accessories</div><div class="product-card-price">€32.00</div></div></a></div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<div class="promo reveal">
+  <div class="promo-text">
+    <p class="section-tag" style="color:var(--accent-2);">Limited Drop</p>
+    <h2>Summer<br>Capsule<br>is here.</h2>
+    <p>12 exclusive pieces. Once they're gone, they're gone. No restocks, no second chances.</p>
+    <a href="shop.html" class="btn btn-white">Shop the Drop</a>
+  </div>
+  <div class="promo-img"><img src="img/promo-banner.jpg" alt="Summer Capsule" loading="lazy"></div>
+</div>
+
+<!-- NEW ARRIVALS — horizontal scroll -->
+<section class="arrivals">
+  <p class="section-tag reveal">Just Landed</p>
+  <h2 class="section-title reveal">New arrivals</h2>
+  <div class="arrivals-scroll">
+    <div class="product-card"><a href="product.html"><div class="product-card-img"><span class="product-badge badge-new">New</span><img src="img/prod-5.jpg" alt="Zip Jacket" loading="lazy"><div class="product-quick"><span>Quick View</span></div></div><div class="product-card-info"><div class="product-card-name">Tech Zip Jacket</div><div class="product-card-cat">Outerwear</div><div class="product-card-price">€129.00</div></div></a></div>
+    <div class="product-card"><a href="product.html"><div class="product-card-img"><span class="product-badge badge-new">New</span><img src="img/prod-6.jpg" alt="Joggers" loading="lazy"><div class="product-quick"><span>Quick View</span></div></div><div class="product-card-info"><div class="product-card-name">Essential Joggers</div><div class="product-card-cat">Pants</div><div class="product-card-price">€59.00</div></div></a></div>
+    <div class="product-card"><a href="product.html"><div class="product-card-img"><span class="product-badge badge-new">New</span><img src="img/prod-7.jpg" alt="Crossbody Bag" loading="lazy"><div class="product-quick"><span>Quick View</span></div></div><div class="product-card-info"><div class="product-card-name">Mini Crossbody Bag</div><div class="product-card-cat">Accessories</div><div class="product-card-price">€38.00</div></div></a></div>
+    <div class="product-card"><a href="product.html"><div class="product-card-img"><span class="product-badge badge-new">New</span><img src="img/prod-8.jpg" alt="Beanie" loading="lazy"><div class="product-quick"><span>Quick View</span></div></div><div class="product-card-info"><div class="product-card-name">Ribbed Logo Beanie</div><div class="product-card-cat">Accessories</div><div class="product-card-price">€28.00</div></div></a></div>
+    <div class="product-card"><a href="product.html"><div class="product-card-img"><img src="img/prod-9.jpg" alt="Shorts" loading="lazy"><div class="product-quick"><span>Quick View</span></div></div><div class="product-card-info"><div class="product-card-name">Mesh Basketball Shorts</div><div class="product-card-cat">Pants</div><div class="product-card-price">€42.00</div></div></a></div>
+    <div class="product-card"><a href="product.html"><div class="product-card-img"><img src="img/prod-10.jpg" alt="Socks" loading="lazy"><div class="product-quick"><span>Quick View</span></div></div><div class="product-card-info"><div class="product-card-name">Logo Crew Socks (3-Pack)</div><div class="product-card-cat">Accessories</div><div class="product-card-price">€18.00</div></div></a></div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust reveal">
+  <div class="trust-item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><h4>Free Shipping</h4><p>On orders over €75</p></div>
+  <div class="trust-item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.5"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg><h4>30-Day Returns</h4><p>No questions asked</p></div>
+  <div class="trust-item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><h4>Secure Payment</h4><p>SSL encrypted checkout</p></div>
+  <div class="trust-item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><h4>Worldwide</h4><p>We ship globally</p></div>
+</div>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <h2 class="reveal">Join the<br>DRIP. family</h2>
+  <p class="reveal">Get early access to drops, exclusive deals, and 10% off your first order.</p>
+  <div class="nl-form reveal"><input type="email" placeholder="Your email address"><button>Subscribe</button></div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div><div class="footer-brand">Drip<span>.</span></div><p class="footer-desc">Contemporary streetwear for those who refuse to blend in. Bold pieces, limited drops, worldwide shipping.</p></div>
+    <div><p class="footer-heading">Shop</p><ul class="footer-links"><li><a href="shop.html">All Products</a></li><li><a href="shop.html">Hoodies</a></li><li><a href="shop.html">T-Shirts</a></li><li><a href="shop.html">Pants</a></li><li><a href="shop.html">Accessories</a></li></ul></div>
+    <div><p class="footer-heading">Info</p><ul class="footer-links"><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li><li><a href="contact.html">Shipping & Returns</a></li><li><a href="contact.html">FAQ</a></li><li><a href="lookbook.html">Lookbook</a></li></ul></div>
+    <div><p class="footer-heading">Follow Us</p><ul class="footer-links"><li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li><li><a href="#">Pinterest</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">© 2023 DRIP. All rights reserved. | Site design by Luca Cantale</div>
+</footer>
+
+<script>
+window.addEventListener('load',()=>{setTimeout(()=>document.querySelector('.loader').classList.add('hidden'),400)});
+const nav=document.getElementById('mainNav');window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>60)});
+const reveals=document.querySelectorAll('.reveal');const observer=new IntersectionObserver(e=>{e.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:0.1,rootMargin:'0px 0px -30px 0px'});reveals.forEach(el=>observer.observe(el));
+function toggleMobile(){document.getElementById('mobileMenu').classList.toggle('active');document.getElementById('hamburger').classList.toggle('active');document.body.style.overflow=document.getElementById('mobileMenu').classList.contains('active')?'hidden':''}
+</script>
+</body>
+</html>

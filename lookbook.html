@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lookbook — DRIP.</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.lb-hero { background: var(--black); padding: 140px 40px 60px; text-align: center; }
+.lb-hero h1 { color: var(--white); font-size: clamp(52px, 10vw, 100px); margin-bottom: 12px; }
+.lb-hero h1 .accent { color: var(--accent-2); }
+.lb-hero p { color: var(--grey-light); font-size: 16px; margin: 0 auto; }
+
+.lb-nav { display: flex; justify-content: center; gap: 8px; padding: 24px 40px; background: var(--black); border-bottom: 1px solid var(--grey); flex-wrap: wrap; }
+.lb-nav a { padding: 8px 24px; font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--grey-light); border: 1.5px solid var(--grey); transition: all .3s; }
+.lb-nav a:hover, .lb-nav a.active { background: var(--white); color: var(--black); border-color: var(--white); }
+
+.masonry { columns: 3; column-gap: 4px; padding: 4px; background: var(--black); }
+.masonry-item { break-inside: avoid; margin-bottom: 4px; overflow: hidden; position: relative; cursor: pointer; }
+.masonry-item img { width: 100%; display: block; filter: brightness(0.85); transition: filter .5s, transform .5s; }
+.masonry-item:hover img { filter: brightness(1); transform: scale(1.03); }
+.masonry-item::after { content: attr(data-caption); position: absolute; bottom: 0; left: 0; right: 0; padding: 16px 20px; font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--white); background: linear-gradient(transparent, rgba(0,0,0,0.7)); opacity: 0; transition: opacity .3s; }
+.masonry-item:hover::after { opacity: 1; }
+
+.lb-cta { background: var(--accent-1); text-align: center; padding: 72px 40px; }
+.lb-cta h2 { color: var(--white); margin-bottom: 12px; }
+.lb-cta p { color: rgba(255,255,255,0.7); font-size: 16px; margin: 0 auto 28px; }
+
+@media (max-width: 968px) { .masonry { columns: 2; } }
+@media (max-width: 600px) { .masonry { columns: 1; } }
+</style>
+</head>
+<body>
+<div class="loader"><div class="loader-text">DRIP.</div></div>
+<div class="mobile-menu" id="mobileMenu"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="lookbook.html">Lookbook</a><a href="contact.html">Contact</a></div>
+<nav id="mainNav"><a href="index.html" class="nav-logo">Drip<span>.</span></a><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="about.html">About</a></li><li><a href="lookbook.html" class="active">Lookbook</a></li><li><a href="contact.html">Contact</a></li><li><div class="nav-cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-count">0</span></div></li></ul><button class="hamburger" id="hamburger" onclick="toggleMobile()"><span></span><span></span><span></span></button></nav>
+
+<div class="lb-hero"><h1>Look<span class="accent">book</span></h1><p>SS25 Collection — Shot in East London</p></div>
+<div class="lb-nav"><a href="#" class="active">All</a><a href="#">SS25</a><a href="#">AW24</a><a href="#">Capsule</a></div>
+
+<div class="masonry">
+  <div class="masonry-item" data-caption="Oversized Hoodie — Washed Black"><img src="img/look-1.jpg" alt="Look 1" loading="lazy"></div>
+  <div class="masonry-item" data-caption="Acid Wash Tee — Bone"><img src="img/look-2.jpg" alt="Look 2" loading="lazy"></div>
+  <div class="masonry-item" data-caption="Wide Cargo — Olive"><img src="img/look-3.jpg" alt="Look 3" loading="lazy"></div>
+  <div class="masonry-item" data-caption="Tech Jacket — Black"><img src="img/look-4.jpg" alt="Look 4" loading="lazy"></div>
+  <div class="masonry-item" data-caption="Essential Joggers — Slate"><img src="img/look-5.jpg" alt="Look 5" loading="lazy"></div>
+  <div class="masonry-item" data-caption="Bucket Hat + Crossbody"><img src="img/look-6.jpg" alt="Look 6" loading="lazy"></div>
+  <div class="masonry-item" data-caption="Full Look — Forest"><img src="img/look-7.jpg" alt="Look 7" loading="lazy"></div>
+  <div class="masonry-item" data-caption="Beanie + Hoodie — Rust"><img src="img/look-8.jpg" alt="Look 8" loading="lazy"></div>
+  <div class="masonry-item" data-caption="Summer Capsule — Editorial"><img src="img/look-9.jpg" alt="Look 9" loading="lazy"></div>
+</div>
+
+<div class="lb-cta"><h2 class="reveal">Like what you see?</h2><p class="reveal">Shop the looks from our latest collection.</p><a href="shop.html" class="btn btn-white reveal">Shop Now</a></div>
+
+<footer><div class="footer-top"><div><div class="footer-brand">Drip<span>.</span></div><p class="footer-desc">Contemporary streetwear for those who refuse to blend in.</p></div><div><p class="footer-heading">Shop</p><ul class="footer-links"><li><a href="shop.html">All Products</a></li><li><a href="shop.html">Hoodies</a></li><li><a href="shop.html">T-Shirts</a></li><li><a href="shop.html">Pants</a></li></ul></div><div><p class="footer-heading">Info</p><ul class="footer-links"><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li><li><a href="contact.html">Shipping</a></li><li><a href="contact.html">FAQ</a></li></ul></div><div><p class="footer-heading">Follow</p><ul class="footer-links"><li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li><li><a href="#">Pinterest</a></li></ul></div></div><div class="footer-bottom">© 2023 DRIP. All rights reserved. | Site design by Luca Cantale</div></footer>
+
+<script>window.addEventListener('load',()=>{setTimeout(()=>document.querySelector('.loader').classList.add('hidden'),400)});const nav=document.getElementById('mainNav');window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>60)});const reveals=document.querySelectorAll('.reveal');const observer=new IntersectionObserver(e=>{e.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:0.1});reveals.forEach(el=>observer.observe(el));function toggleMobile(){document.getElementById('mobileMenu').classList.toggle('active');document.getElementById('hamburger').classList.toggle('active');document.body.style.overflow=document.getElementById('mobileMenu').classList.contains('active')?'hidden':''}</script>
+</body></html>
